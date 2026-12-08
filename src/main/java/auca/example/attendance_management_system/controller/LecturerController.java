@@ -17,10 +17,8 @@ public class LecturerController {
     private LecturerService lecturerService;
     @PostMapping("/save")
     public ResponseEntity<?> save(@RequestBody Lecturer l){
-        Lecturer saved=lecturerService.saveLecturer(l);
-        return new ResponseEntity<>("saved id"+saved.getId(),HttpStatus.OK);
-
-
+     lecturerService.saveLecturer(l);
+     return new ResponseEntity<>("Lecturer saved successfully",HttpStatus.CREATED);
     }
     @GetMapping("/all")
     public List<Lecturer> getAll(){
@@ -30,12 +28,14 @@ public class LecturerController {
     public ResponseEntity<?> getById(@PathVariable UUID id){
       Lecturer l=lecturerService.getLecturerById(id);
       if(l !=null) return new ResponseEntity<>(l,HttpStatus.OK);
-      return new ResponseEntity<>("not found",HttpStatus.NOT_FOUND);
+      return new ResponseEntity<>("The lecturer with that id does not exist",HttpStatus.NOT_FOUND);
     }
-    @DeleteMapping("/delete/{id}")
-    public String delete(@PathVariable UUID id){
-        return lecturerService.deleteLecturer(id);
-
+   @DeleteMapping("/delete/{id}")
+   public ResponseEntity<?>delete(@PathVariable UUID id){
+    String msg=lecturerService.deleteLecturer(id);
+   if(msg.contains("does not exist"))
+    return new ResponseEntity<>(msg,HttpStatus.NOT_FOUND);
+     return new ResponseEntity<>(msg,HttpStatus.OK);
 
     }
     @PutMapping("/update/{id}")
@@ -46,10 +46,10 @@ public class LecturerController {
             existing.setLastName(newInfo.getLastName());
             existing.setEmail(newInfo.getEmail());
             lecturerService.saveLecturer(existing);
-            return new ResponseEntity<>("lecturer updated",HttpStatus.OK);
+            return new ResponseEntity<>("lecturer updated successfully",HttpStatus.OK);
 
         }
-        return new ResponseEntity<>("not found",HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>("The lecturer with that id does not exist",HttpStatus.NOT_FOUND);
     }
     //partC1
     @GetMapping("/by-course")

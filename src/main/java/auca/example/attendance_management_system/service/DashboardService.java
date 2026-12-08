@@ -30,10 +30,10 @@ public class DashboardService {
 
         map.put("students",studentRepo.count());
         map.put("lecturers",lecturerRepo.count());
-        map.put("freeLectureRooms",(long) roomRepo.findFreeRooms().size());
-        map.put("expected",(long) recordRepo.findByStatusOrderByClassDateAsc(AttendanceStatus.EXPECTED).size());
+        map.put("recordsToday",recordRepo.countByClassDate(LocalDate.now()));
+        map.put("expected",recordRepo.countByStatus(AttendanceStatus.EXPECTED));
         map.put("participationMarks",markRepo.count());
-        map.put("recordsToday",(long) recordRepo.findByClassDateBetweenOrderByClassDateAsc(LocalDate.now(),LocalDate.now()).size());
+        map.put("freeLectureRooms",(long) roomRepo.findFreeRooms().size());
         return map;
 
     }

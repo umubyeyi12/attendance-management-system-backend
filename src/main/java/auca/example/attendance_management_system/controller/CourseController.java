@@ -48,7 +48,7 @@ public class CourseController {
             courseService.deleteCourse(id);
             return new ResponseEntity<>("Course deleted successfully",HttpStatus.OK);
       }
-        return new ResponseEntity<>(" The course with that id does not exist",HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>("The course with that id does not exist",HttpStatus.NOT_FOUND);
     }
     //partc3
     @GetMapping("/unused")

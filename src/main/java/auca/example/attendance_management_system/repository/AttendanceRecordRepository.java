@@ -19,12 +19,14 @@ public interface AttendanceRecordRepository extends JpaRepository<AttendanceReco
  List<AttendanceRecord> findByClassDateBetweenOrderByClassDateAsc(LocalDate start,LocalDate end);  
  //Part D1
  boolean existsByLecturerIdAndClassDateAndStatusNot(UUID lecturerId,LocalDate classDate,AttendanceStatus status);
+ long countByStatus(AttendanceStatus status);
+ long countByClassDate(LocalDate classDate);
  //Part F1
  @Query("SELECT a.status, COUNT(a) FROM AttendanceRecord a GROUP BY a.status")
  List<Object[]> countRecordsByStatus();
  //Part F2
  @Modifying 
  @Transactional 
- @Query("UPDATE AttendanceRecord a SET a.status='ABSENT' WHERE a.lecturer.id= :lecturerId AND a.classDate= :date AND a.status<>'VERIFIED'")
+ @Query("UPDATE AttendanceRecord a SET a.status=auca.example.attendance_management_system.model.AttendanceStatus.ABSENT WHERE a.lecturer.id=:lecturerId AND a.classDate= :date AND a.status<>auca.example.attendance_management_system.model.AttendanceStatus.VERIFIED")
      int markAbsentForLecturer(@Param("lecturerId") UUID lecturerId,@Param("date")LocalDate date);
 }

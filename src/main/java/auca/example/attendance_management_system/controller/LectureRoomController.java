@@ -17,8 +17,9 @@ public class LectureRoomController {
 
     @PostMapping("/save")
     public ResponseEntity<?> save(@RequestBody LectureRoom r){
-        LectureRoom saved=roomService.saveRoom(r);
-        return new ResponseEntity<>("saved id:"+saved.getId(),HttpStatus.OK);
+        roomService.saveRoom(r);
+        return new ResponseEntity<>("Lecture room saved successfully",HttpStatus.CREATED);
+        
     }
     @GetMapping("/all")
     public List<LectureRoom> getAll(){
@@ -28,13 +29,16 @@ public class LectureRoomController {
     public ResponseEntity<?> getById(@PathVariable UUID id){
         LectureRoom r=roomService.getRoomById(id);
         if(r!=null) return new ResponseEntity<>(r,HttpStatus.OK);
-        return new ResponseEntity<>("not found",HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>("The lecture room with that id does not exist",HttpStatus.NOT_FOUND);
 
     }
-   @ DeleteMapping("/delete/{id}")
-   public String delete(@PathVariable UUID id){
-   return roomService.deleteRoom(id);
-   } 
+  @DeleteMapping("/delete/{id}")
+  public ResponseEntity<?>delete(@PathVariable UUID id){
+    String msg=roomService.deleteRoom(id);
+    if(msg.contains("does not exist"))
+        return new ResponseEntity<>(msg,HttpStatus.NOT_FOUND);
+    return new ResponseEntity<>(msg,HttpStatus.OK);
+  }
 
     @PutMapping("/update/{id}")
     public ResponseEntity<?> updateRoom(@PathVariable UUID id,@RequestBody LectureRoom newInfo){
@@ -43,10 +47,10 @@ public class LectureRoomController {
             existing.setRoomNumber(newInfo.getRoomNumber());
             existing.setName(newInfo.getName());
             roomService.saveRoom(existing);
-            return new ResponseEntity<>("lecture room updated",HttpStatus.OK);
+            return new ResponseEntity<>("Lecture room updated successfully",HttpStatus.OK);
 
         }
-        return new ResponseEntity<>("not found",HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>("The lecture room with that id does not exist",HttpStatus.NOT_FOUND);
 
     }
     @GetMapping("/free")

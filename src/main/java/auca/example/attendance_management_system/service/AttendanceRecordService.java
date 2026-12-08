@@ -10,11 +10,14 @@ import org.springframework.stereotype.Service;
 import auca.example.attendance_management_system.model.AttendanceStatus;
 import auca.example.attendance_management_system.model.AttendanceRecord;
 import auca.example.attendance_management_system.repository.AttendanceRecordRepository;
+import auca.example.attendance_management_system.repository.ParticipationMarkRepository;
 
 @Service
 public class AttendanceRecordService{
     @Autowired
     private AttendanceRecordRepository attendanceRepo;
+    @Autowired
+    private ParticipationMarkRepository markRepo;
    
     
     public List<AttendanceRecord> getAllRecords(){
@@ -23,9 +26,16 @@ public class AttendanceRecordService{
     public AttendanceRecord getRecordById(UUID id){
         return attendanceRepo.findById(id).orElse(null);
     }
+    public AttendanceRecord updateRecord(AttendanceRecord r){
+        return attendanceRepo.save(r);
+    }
     public String deleteRecord(UUID id){
+        if(!attendanceRepo.existsById(id))
+            return"The attendance record with that id does not exist";
+        if(markRepo.existsByAttendanceRecordId(id))
+            return"That attendance record has participation marks, delete them first";
         attendanceRepo.deleteById(id);
-        return"Record deleted";
+        return"Attendance record deleted successfully";
     }
     //partB2
     public List<AttendanceRecord> getRecordsByStatus(AttendanceStatus status){
@@ -61,7 +71,7 @@ public class AttendanceRecordService{
         if(current==AttendanceStatus.EXPECTED && (newStatus==AttendanceStatus.PRESENT || newStatus==AttendanceStatus.ABSENT))allowed=true;
         if(current==AttendanceStatus.PRESENT &&(newStatus==AttendanceStatus.VERIFIED || newStatus==AttendanceStatus.ABSENT))allowed=true;
         if(!allowed){
-            return " Cannot change status from" + current + " to "+ newStatus;
+            return "Cannot change status from " + current + " to " + newStatus;
         }
         r.setStatus(newStatus);
         attendanceRepo.save(r);

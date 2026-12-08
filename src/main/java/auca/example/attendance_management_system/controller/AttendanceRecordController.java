@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.*;
 import auca.example.attendance_management_system.model.AttendanceRecord;
 import auca.example.attendance_management_system.service.AttendanceRecordService;
 import auca.example.attendance_management_system.model.AttendanceStatus;
-import auca.example.attendance_management_system.repository.ParticipationMarkRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -22,8 +21,7 @@ import org.springframework.data.domain.Sort;
 public class AttendanceRecordController {
     @Autowired 
     private AttendanceRecordService recordService;
-    @Autowired 
-    private ParticipationMarkRepository markRepo;
+   
 
     @GetMapping("/all")
     public List<AttendanceRecord> getAll(){
@@ -33,7 +31,7 @@ public class AttendanceRecordController {
     public ResponseEntity<?> getById(@PathVariable UUID id){
         AttendanceRecord r=recordService.getRecordById(id);
         if(r!= null) return new ResponseEntity<>(r,HttpStatus.OK);
-        return new ResponseEntity<>("not found",HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>("The attendance record with that id does not exist",HttpStatus.NOT_FOUND);
    
     }
     @PutMapping("/update/{id}")
@@ -45,11 +43,10 @@ public class AttendanceRecordController {
             existing.setTimeSlot(newInfo.getTimeSlot());
             existing.setStudent(newInfo.getStudent());
             existing.setLecturer(newInfo.getLecturer());
-            recordService.saveRecord(existing);
-            return new ResponseEntity<>("Attendance record upsted",HttpStatus.OK);
-
+            recordService.updateRecord(existing);
+            return new ResponseEntity<>("Attendance record updated successfully",HttpStatus.OK);
         }
-        return new ResponseEntity<> ("not found",HttpStatus.NOT_FOUND);
+        return new ResponseEntity<> ("The attendance record with that id does not exist",HttpStatus.NOT_FOUND);
     }
     //partB2
     @GetMapping("/by-status")
@@ -87,11 +84,13 @@ public class AttendanceRecordController {
      //Part E3
      @DeleteMapping("/delete/{id}")
      public ResponseEntity<?> delete(@PathVariable UUID id){
-        if(markRepo.existsByAttendanceRecordId(id)){
-            return new ResponseEntity<>("That attendance record has participation marks, delete them first",HttpStatus.CONFLICT);
-        }
-        recordService.deleteRecord(id);
-        return new ResponseEntity<>("Deleted",HttpStatus.OK);
+        String msg=recordService.deleteRecord(id);
+        if(msg.equals("The attendance record with that id does not exist"))
+            return new ResponseEntity<>(msg,HttpStatus.NOT_FOUND);
+        if(msg.contains("Has participation marks"))
+            return new ResponseEntity<>(msg,HttpStatus.CONFLICT);
+        return new ResponseEntity<>(msg,HttpStatus.OK);
+        
      }
      //Part F1
      @GetMapping("/stats/by-status")
@@ -109,8 +108,11 @@ public class AttendanceRecordController {
         @RequestParam int size,
         @RequestParam String sort){
             String[] parts= sort.split(",");
-            Pageable pageable=PageRequest.of(page,size,Sort.by(Sort.Direction.fromString(parts[1]),parts[0]));
-             return recordService.getAllRecords(pageable);
+            Sort.Direction dir = parts.length>1?
+            Sort.Direction.fromString(parts[1]):Sort.Direction.ASC;
+           Pageable pageable=PageRequest.of(page,size,Sort.by(dir,parts[0]));
+            return recordService.getAllRecords(pageable);
+         
         }
      
 

@@ -25,8 +25,10 @@ public class StudentService{
         return studentRepo.findById(id).orElse(null);
     }
     public String deleteStudent(UUID id){
+        if(!studentRepo.existsById(id))
+            return"The student with that id does not exist";
         studentRepo.deleteById(id);
-        return"Student deleted";
+        return"Student deleted successfully";
     }
     //PatB1
     public List<Student> getStudentsByLastName(String lastName){

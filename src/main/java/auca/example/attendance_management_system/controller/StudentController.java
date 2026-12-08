@@ -21,18 +21,22 @@ public class StudentController {
     }
     @PostMapping("/save")
     public ResponseEntity<?> save(@RequestBody Student s){
-        Student saved=studentService.saveStudent(s);
-        return new ResponseEntity<>("Savedi Id:"+ saved.getId(),HttpStatus.OK);
+        studentService.saveStudent(s);
+        return new ResponseEntity<>("Student saved successfully",HttpStatus.CREATED);
+       
     }
     @GetMapping("/{id}")
     public ResponseEntity<?> getId(@PathVariable UUID id){
         Student s=studentService.getStudentById(id);
         if(s !=null) return new ResponseEntity<>(s,HttpStatus.OK);
-        return new ResponseEntity<>("not found",HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>("Student with that id does not exist",HttpStatus.NOT_FOUND);
     }
     @DeleteMapping("/delete/{id}")
-    public String delete(@PathVariable UUID id){
-        return studentService.deleteStudent(id);
+    public ResponseEntity<?>delete(@PathVariable UUID id){
+        String msg=studentService.deleteStudent(id);
+        if(msg.contains("does not exist"))
+            return new ResponseEntity<>(msg,HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>(msg,HttpStatus.OK);
     } 
     @PutMapping("/update/{id}")
     public ResponseEntity<?> updateStatus(@PathVariable UUID id,@RequestBody Student newInfo){
@@ -44,11 +48,9 @@ public class StudentController {
             existing.setProgramme(newInfo.getProgramme());
             existing.setRegNumber(newInfo.getRegNumber());
             studentService.saveStudent(existing);
-            return new ResponseEntity<>("student update",HttpStatus.OK);
-
-
-         }
-         return new ResponseEntity<>("not found",HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>("student updated successfully",HttpStatus.OK);
+        }
+          return new ResponseEntity<>("Student with that id  does not exist",HttpStatus.NOT_FOUND);
     }
     //partB1
     @GetMapping("/by-last-name")

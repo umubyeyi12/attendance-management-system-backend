@@ -23,8 +23,10 @@ public class LectureRoomService{
 
     }
     public String deleteRoom(UUID id){
+        if(!roomRepo.existsById(id))
+            return "The lecture room with that id does not exist";
         roomRepo.deleteById(id);
-        return "Lecture Room deleted";
+        return "Lecture Room deleted successfully";
     }
     //partC2
     public List<LectureRoom> getFreeRooms(){

@@ -8,9 +8,10 @@ import org.springframework.web.bind.annotation.*;
 import auca.example.attendance_management_system.model.ParticipationMark;
 import auca.example.attendance_management_system.service.ParticipationMarkService;
 
+
 @RestController 
 @RequestMapping("/api/participation-marks")
-public class ParticipationMarkConttroller {
+public class ParticipationMarkController {
     @Autowired 
     private ParticipationMarkService markService;
 

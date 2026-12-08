@@ -31,8 +31,10 @@ public class LecturerService{
         return  lecturerRepo.findById(id).orElse(null);
     }
     public String deleteLecturer(UUID id){
+        if(!lecturerRepo.existsById(id))
+            return"The lecturer with that id does not exist";
         lecturerRepo.deleteById(id);
-        return "Lecturer deleted";
+        return "Lecturer deleted successfully";
     }
     //partC1
     public List<Lecturer> getLecturersByCourse(String name){
@@ -57,11 +59,11 @@ public class LecturerService{
         LectureRoom r=roomRepo.findByRoomNumber(roomNumber).orElse(null);
         if(r== null) return "The lecture room with that roomNumber does not exist";
         if(lecturerRepo.existsByLectureRoomIdAndIdNot(r.getId(),lecturerId)){
-            return "That lecturer room is taken by another lecture";
+            return "That lecture room is taken by another lecturer";
 
         }
         l.setLectureRoom(r);
         lecturerRepo.save(l);
-        return"Lecture room changed  successfully";
+        return"Lecture room changed successfully";
     }
 }
