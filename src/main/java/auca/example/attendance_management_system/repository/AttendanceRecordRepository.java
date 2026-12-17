@@ -19,6 +19,7 @@ public interface AttendanceRecordRepository extends JpaRepository<AttendanceReco
  List<AttendanceRecord> findByClassDateBetweenOrderByClassDateAsc(LocalDate start,LocalDate end);  
  //Part D1
  boolean existsByLecturerIdAndClassDateAndStatusNot(UUID lecturerId,LocalDate classDate,AttendanceStatus status);
+ boolean existsByStudentId(UUID studentId);
  long countByStatus(AttendanceStatus status);
  long countByClassDate(LocalDate classDate);
  //Part F1

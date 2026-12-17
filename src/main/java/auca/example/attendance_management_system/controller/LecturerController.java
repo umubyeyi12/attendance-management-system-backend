@@ -61,7 +61,7 @@ public class LecturerController {
     public ResponseEntity<?> addCourse(@PathVariable UUID lecturerId,@PathVariable UUID courseId){
         String msg=lecturerService.addCourse(lecturerId,courseId);
         if(msg.contains("does not exist")) return new ResponseEntity<>(msg,HttpStatus.NOT_FOUND);
-        if(msg.contains("alread has")) return new ResponseEntity<>(msg,HttpStatus.CONFLICT);
+        if(msg.contains("already has")) return new ResponseEntity<>(msg,HttpStatus.CONFLICT);
         return new ResponseEntity<>(msg,HttpStatus.OK);
     
     }

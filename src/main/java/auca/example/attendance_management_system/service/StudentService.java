@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import auca.example.attendance_management_system.repository.LecturerRepository;
 import auca.example.attendance_management_system.model.Student;
 import auca.example.attendance_management_system.repository.StudentRepository;
+import auca.example.attendance_management_system.repository.AttendanceRecordRepository;
 
 
 @Service
@@ -14,6 +15,17 @@ public class StudentService{
     private StudentRepository studentRepo;
     @Autowired 
     private LecturerRepository lecturerRepo;
+    @Autowired
+private AttendanceRecordRepository recordRepo;
+
+public String deleteStudent(UUID id){
+    if(!studentRepo.existsById(id))
+        return "The student with that id does not exist";
+    if(recordRepo.existsByStudentId(id))
+        return "That student has attendance records, delete them first";
+    studentRepo.deleteById(id);
+    return "Student deleted successfully";
+}
 
     public Student saveStudent(Student s){
         return studentRepo.save(s);
@@ -24,12 +36,8 @@ public class StudentService{
     public Student getStudentById(UUID id){
         return studentRepo.findById(id).orElse(null);
     }
-    public String deleteStudent(UUID id){
-        if(!studentRepo.existsById(id))
-            return"The student with that id does not exist";
-        studentRepo.deleteById(id);
-        return"Student deleted successfully";
-    }
+    
+    
     //PatB1
     public List<Student> getStudentsByLastName(String lastName){
         return studentRepo.findByLastNameIgnoreCaseOrderByFirstNameAsc(lastName);

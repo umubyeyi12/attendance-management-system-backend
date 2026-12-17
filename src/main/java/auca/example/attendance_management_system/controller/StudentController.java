@@ -31,13 +31,16 @@ public class StudentController {
         if(s !=null) return new ResponseEntity<>(s,HttpStatus.OK);
         return new ResponseEntity<>("Student with that id does not exist",HttpStatus.NOT_FOUND);
     }
+    
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<?>delete(@PathVariable UUID id){
-        String msg=studentService.deleteStudent(id);
-        if(msg.contains("does not exist"))
-            return new ResponseEntity<>(msg,HttpStatus.NOT_FOUND);
-        return new ResponseEntity<>(msg,HttpStatus.OK);
-    } 
+public ResponseEntity<?> delete(@PathVariable UUID id){
+    String msg=studentService.deleteStudent(id);
+    if(msg.contains("does not exist"))
+        return new ResponseEntity<>(msg,HttpStatus.NOT_FOUND);
+    if(msg.contains("has attendance records"))
+        return new ResponseEntity<>(msg,HttpStatus.CONFLICT);
+    return new ResponseEntity<>(msg,HttpStatus.OK);
+}
     @PutMapping("/update/{id}")
     public ResponseEntity<?> updateStatus(@PathVariable UUID id,@RequestBody Student newInfo){
         Student existing=studentService.getStudentById(id);

@@ -87,7 +87,7 @@ public class AttendanceRecordController {
         String msg=recordService.deleteRecord(id);
         if(msg.equals("The attendance record with that id does not exist"))
             return new ResponseEntity<>(msg,HttpStatus.NOT_FOUND);
-        if(msg.contains("Has participation marks"))
+        if(msg.contains("has participation marks"))
             return new ResponseEntity<>(msg,HttpStatus.CONFLICT);
         return new ResponseEntity<>(msg,HttpStatus.OK);
         
