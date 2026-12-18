@@ -37,7 +37,7 @@ public class CourseController {
         if(existing != null){
             existing.setName(newInfo.getName());
             courseService.saveCourse(existing);
-            return new ResponseEntity<>("course updated successfully",HttpStatus.OK);
+            return new ResponseEntity<>("Course updated successfully",HttpStatus.OK);
         }
         return new ResponseEntity<>("The course with that id does not exist",HttpStatus.NOT_FOUND);
     }

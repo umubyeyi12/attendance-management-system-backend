@@ -26,7 +26,7 @@ public class LectureRoomService{
         if(!roomRepo.existsById(id))
             return "The lecture room with that id does not exist";
         roomRepo.deleteById(id);
-        return "Lecture Room deleted successfully";
+        return "Lecture room deleted successfully";
     }
     //partC2
     public List<LectureRoom> getFreeRooms(){

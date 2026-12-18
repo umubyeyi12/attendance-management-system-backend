@@ -46,7 +46,7 @@ public class LecturerController {
             existing.setLastName(newInfo.getLastName());
             existing.setEmail(newInfo.getEmail());
             lecturerService.saveLecturer(existing);
-            return new ResponseEntity<>("lecturer updated successfully",HttpStatus.OK);
+            return new ResponseEntity<>("Lecturer updated successfully",HttpStatus.OK);
 
         }
         return new ResponseEntity<>("The lecturer with that id does not exist",HttpStatus.NOT_FOUND);
